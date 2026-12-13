@@ -1,0 +1,11 @@
+Value INTERFACE (\S+)
+Value MODE (access|trunk|hybrid)
+Value ACCESS_VLAN (\d+)
+Value NATIVE_VLAN (\d+)
+Value TRUNK_VLANS (\S+)
+
+Start
+  ^\s*interface\s+${INTERFACE}
+  ^\s*switchport\s+mode\s+${MODE}
+  ^\s*switchport\s+access\s+vlan\s+${ACCESS_VLAN}
+  ^\s*switchport\s+trunk\s+allowed\s+vlan\s+${TRUNK_VLANS}

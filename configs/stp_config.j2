@@ -1,0 +1,44 @@
+{# Jinja2 template for Dell OS10 Spanning Tree (STP/RSTP/PVST) configuration #}
+{% if reset %}
+{% if interface %}
+interface {{ interface }}
+ no spanning-tree cost
+ no spanning-tree port type
+ no spanning-tree bpduguard
+ no spanning-tree guard
+{% endif %}
+{% if vlan_id %}
+no spanning-tree vlan {{ vlan_id }} priority
+{% endif %}
+no spanning-tree rstp priority
+{% else %}
+{% if mode %}
+spanning-tree mode {{ mode }}
+{% endif %}
+{% if priority is not none and vlan_id %}
+spanning-tree vlan {{ vlan_id }} priority {{ priority }}
+{% elif priority is not none %}
+spanning-tree rstp priority {{ priority }}
+{% endif %}
+{% if interface %}
+interface {{ interface }}
+{% if cost is not none %}
+ spanning-tree cost {{ cost }}
+{% endif %}
+{% if portfast is true %}
+ spanning-tree port type edge
+{% elif portfast is false %}
+ no spanning-tree port type
+{% endif %}
+{% if bpduguard is true %}
+ spanning-tree bpduguard enable
+{% elif bpduguard is false %}
+ no spanning-tree bpduguard
+{% endif %}
+{% if rootguard is true %}
+ spanning-tree guard root
+{% elif rootguard is false %}
+ no spanning-tree guard
+{% endif %}
+{% endif %}
+{% endif %}

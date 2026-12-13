@@ -1,0 +1,18 @@
+Value Required CHANNEL_ID (\d+)
+Value GROUP_NAME (\S+)
+Value PROTOCOL (\S+)
+Value STATUS (\S+)
+Value List MEMBERS (.+?)
+
+Start
+  ^\s*Group\s+Port-Channel
+  ^\s*-+
+  ^\s*(?:${GROUP_NAME}\s+)?${CHANNEL_ID}\s+${PROTOCOL}\s+${STATUS}(?:\s+${MEMBERS})?\s*$$ -> RecordPortChannel
+  ^\s*port-channel${CHANNEL_ID}\s+${PROTOCOL}\s+${STATUS}(?:\s+${MEMBERS})?\s*$$ -> RecordPortChannel
+
+RecordPortChannel
+  ^\s*(?:port-channel)?\d+\s+\S+\s+\S+ -> Continue.Record
+  ^\s*(?:${GROUP_NAME}\s+)?${CHANNEL_ID}\s+${PROTOCOL}\s+${STATUS}(?:\s+${MEMBERS})?\s*$$
+  ^\s*port-channel${CHANNEL_ID}\s+${PROTOCOL}\s+${STATUS}(?:\s+${MEMBERS})?\s*$$
+  ^\s+${MEMBERS}\s*$$
+  ^\s*$$ -> Record Start

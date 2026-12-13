@@ -1,0 +1,11 @@
+Value PORT_CHANNEL (\S+)
+Value ADMIN_KEY (\d+)
+Value PARTNER_SYSTEM_ID ([0-9a-fA-F:.\-]+)
+Value INTERFACE (\S+)
+Value PORT_STATE (Selected|Standby|Unselected|Individual|up|down)
+
+Start
+  ^\s*Port-channel\s+${PORT_CHANNEL}\s+admin\s+key\s+is\s+${ADMIN_KEY}
+  ^\s*Partner\s+System\s+ID\s*:\s*${PARTNER_SYSTEM_ID}
+  ^\s*Actor\s+Port\s*:\s*${INTERFACE}.*State\s*:\s*${PORT_STATE} -> Record
+  ^\s*${INTERFACE}\s+.*?${PORT_STATE}\s*$$ -> Record

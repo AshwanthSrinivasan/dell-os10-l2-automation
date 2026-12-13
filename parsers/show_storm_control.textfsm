@@ -1,0 +1,9 @@
+Value INTERFACE (\S+)
+Value TRAFFIC_TYPE (broadcast|multicast|unknown-unicast)
+Value RATE (\S+)
+Value ACTION (shutdown|trap|none)
+
+Start
+  ^\s*${INTERFACE}\s+${TRAFFIC_TYPE}\s+${RATE}\s+${ACTION}\s*$$ -> Record
+  ^\s*storm-control\s+${TRAFFIC_TYPE}\s+${RATE}\s*$$ -> Record
+  ^\s*storm-control\s+action\s+${ACTION}\s*$$ -> Record

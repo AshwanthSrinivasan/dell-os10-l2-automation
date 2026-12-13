@@ -1,0 +1,25 @@
+{# Jinja2 template for Dell OS10 L2 switchport configuration #}
+interface {{ interface }}
+{% if reset %}
+ no switchport mode
+ no switchport access vlan
+ no shutdown
+{% else %}
+ switchport mode {{ mode }}
+{% if mode == "access" and access_vlan %}
+ switchport access vlan {{ access_vlan }}
+{% endif %}
+{% if mode == "trunk" and allowed_vlans %}
+ switchport trunk allowed vlan {{ allowed_vlans }}
+{% endif %}
+{% if mode == "trunk" and add_vlans %}
+ switchport trunk allowed vlan {{ add_vlans }}
+{% endif %}
+{% if mode == "trunk" and remove_vlans %}
+ no switchport trunk allowed vlan {{ remove_vlans }}
+{% endif %}
+{% if mode == "trunk" and native_vlan %}
+ switchport access vlan {{ native_vlan }}
+{% endif %}
+ no shutdown
+{% endif %}

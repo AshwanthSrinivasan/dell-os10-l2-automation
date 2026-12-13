@@ -1,0 +1,19 @@
+{# Jinja2 template for Dell OS10 VLAN configuration #}
+{% if delete %}
+no interface vlan {{ vlan_id }}
+{% else %}
+interface vlan {{ vlan_id }}
+{% if description %}
+ description {{ description }}
+{% endif %}
+ no shutdown
+{% if ip_address %}
+ ip address {{ ip_address }}
+{% endif %}
+{% if access_interface %}
+interface {{ access_interface }}
+ switchport mode access
+ switchport access vlan {{ vlan_id }}
+ no shutdown
+{% endif %}
+{% endif %}

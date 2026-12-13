@@ -1,0 +1,16 @@
+Value CODE ([*MR@PCI])
+Value Required VLAN_ID (\d+)
+Value Required STATUS (Active|Inactive)
+Value DESCRIPTION (\S+(?:\s+\S+)*?)
+Value List PORTS ([AT]\s+.+?)
+
+Start
+  ^\s*(?:${CODE}\s+)?${VLAN_ID}\s+${STATUS}(?:\s+${DESCRIPTION})?\s+${PORTS}\s*$$ -> VlanEntry
+  ^\s*(?:${CODE}\s+)?${VLAN_ID}\s+${STATUS}(?:\s+${DESCRIPTION})?\s*$$ -> VlanEntry
+
+VlanEntry
+  ^\s*(?:[*MR@PCI]\s+)?\d+\s+(?:Active|Inactive) -> Continue.Record
+  ^\s*(?:${CODE}\s+)?${VLAN_ID}\s+${STATUS}(?:\s+${DESCRIPTION})?\s+${PORTS}\s*$$
+  ^\s*(?:${CODE}\s+)?${VLAN_ID}\s+${STATUS}(?:\s+${DESCRIPTION})?\s*$$
+  ^\s+${PORTS}\s*$$
+  ^\s*$$ -> Record Start

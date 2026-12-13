@@ -1,0 +1,10 @@
+Value Required LOCAL_PORT (\S+)
+Value Required NEIGHBOR (\S+)
+Value REMOTE_PORT (\S+)
+Value REMAINING_LIFE (\d+)
+
+Start
+  ^\s*Loc\s+PortID
+  ^\s*-+
+  ^\s*${LOCAL_PORT}\s+${NEIGHBOR}\s+${REMOTE_PORT}\s+${REMAINING_LIFE}\s*$$ -> Record
+  ^\s*${LOCAL_PORT}\s+${NEIGHBOR}\s+${REMOTE_PORT}\s*$$ -> Record

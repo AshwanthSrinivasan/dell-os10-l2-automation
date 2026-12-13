@@ -1,0 +1,16 @@
+Value ROOT_ID (\S+)
+Value ROOT_PRIORITY (\d+)
+Value BRIDGE_PRIORITY (\d+)
+Value PORT (\S+)
+Value ROLE (Root|Desg|Designated|Altn|Alternate|Back|Backup)
+Value STATE (FWD|Forwarding|BLK|Blocking|LRN|Learning|LIS|Listening|DIS|Disabled)
+Value COST (\d+)
+Value PRIO_NBR (\S+)
+Value TYPE (\S+(?:\s+\S+)*?)
+
+Start
+  ^\s*Root\s+ID\s+Priority\s+${ROOT_PRIORITY}
+  ^\s*Address\s+${ROOT_ID}
+  ^\s*Bridge\s+ID\s+Priority\s+${BRIDGE_PRIORITY}
+  ^\s*${PORT}\s+${ROLE}\s+${STATE}\s+${COST}\s+${PRIO_NBR}\s+${TYPE}\s*$$ -> Record
+  ^\s*${PORT}\s+${ROLE}\s+${STATE}\s+${COST}\s+${PRIO_NBR}\s*$$ -> Record

@@ -1,0 +1,12 @@
+Value Required INTERFACE (\S+)
+Value DESCRIPTION (.*?)
+Value STATUS (up|down|admin-down|err-disabled)
+Value SPEED (\S+)
+Value DUPLEX (\S+)
+Value MODE (\S+)
+
+Start
+  ^\s*Port\s+Description
+  ^\s*-+
+  ^\s*${INTERFACE}\s+(?:${DESCRIPTION}\s+)?${STATUS}\s+${SPEED}\s+${DUPLEX}\s+${MODE}\s*$$ -> Record
+  ^\s*${INTERFACE}\s+${STATUS}\s+${SPEED}\s+${DUPLEX}\s*$$ -> Record

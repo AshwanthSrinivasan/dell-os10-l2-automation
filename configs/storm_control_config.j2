@@ -1,0 +1,14 @@
+{# Jinja2 template for Dell OS10 Storm Control configuration #}
+interface {{ interface }}
+{% if remove %}
+ no storm-control {{ traffic_type }}
+{% else %}
+{% if rate is not none %}
+ storm-control {{ traffic_type }} {{ rate }}
+{% endif %}
+{% if action == "shutdown" %}
+ storm-control action shutdown
+{% elif action == "trap" %}
+ storm-control action trap
+{% endif %}
+{% endif %}

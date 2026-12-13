@@ -1,0 +1,33 @@
+{# Jinja2 template for Dell OS10 LLDP configuration #}
+{% if reset %}
+lldp enable
+{% if interface %}
+interface {{ interface }}
+ lldp transmit
+ lldp receive
+{% endif %}
+no lldp timer
+no lldp holdtime-multiplier
+{% else %}
+{% if enable is true %}
+lldp enable
+{% elif enable is false %}
+no lldp enable
+{% endif %}
+{% if timer is not none %}
+lldp timer {{ timer }}
+{% endif %}
+{% if holdtime is not none %}
+lldp holdtime-multiplier {{ holdtime }}
+{% endif %}
+{% if interface %}
+interface {{ interface }}
+{% if intf_enable is true %}
+ lldp transmit
+ lldp receive
+{% elif intf_enable is false %}
+ no lldp transmit
+ no lldp receive
+{% endif %}
+{% endif %}
+{% endif %}

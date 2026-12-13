@@ -1,0 +1,14 @@
+Value LOCAL_PORT (\S+)
+Value CHASSIS_ID (\S+)
+Value REMOTE_PORT (\S+)
+Value SYSTEM_NAME (\S+)
+Value MGMT_ADDRESS (\S+)
+Value CAPABILITIES (.+?)
+
+Start
+  ^\s*Local\s+Port\s+ID\s*:\s*${LOCAL_PORT}
+  ^\s*Remote\s+Chassis\s+ID\s*:\s*${CHASSIS_ID}
+  ^\s*Remote\s+Port\s+ID\s*:\s*${REMOTE_PORT}
+  ^\s*Remote\s+System\s+Name\s*:\s*${SYSTEM_NAME}
+  ^\s*Remote\s+Management\s+Address\s*:\s*${MGMT_ADDRESS}
+  ^\s*Remote\s+Enabled\s+Capabilities\s*:\s*${CAPABILITIES} -> Record

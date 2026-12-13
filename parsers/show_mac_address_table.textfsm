@@ -1,0 +1,9 @@
+Value Required VLAN (\d+)
+Value Required MAC_ADDRESS ([0-9a-fA-F:.\-]+)
+Value TYPE (dynamic|static|Dynamic|Static)
+Value PORT (\S+)
+
+Start
+  ^\s*VlanId
+  ^\s*-+
+  ^\s*${VLAN}\s+${MAC_ADDRESS}\s+${TYPE}\s+${PORT}\s*$$ -> Record

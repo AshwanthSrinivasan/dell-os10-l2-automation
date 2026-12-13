@@ -1,0 +1,26 @@
+{# Jinja2 template for Dell OS10 Port-Channel & LACP configuration #}
+{% if delete %}
+{% for intf in members %}
+interface {{ intf }}
+ no channel-group
+{% endfor %}
+no interface port-channel {{ channel_id }}
+{% else %}
+interface port-channel {{ channel_id }}
+{% if min_links %}
+ lacp min-links {{ min_links }}
+{% endif %}
+{% if fallback %}
+ lacp fallback enable
+{% endif %}
+ no shutdown
+{% for intf in members %}
+interface {{ intf }}
+ channel-group {{ channel_id }} mode {{ mode }}
+ no shutdown
+{% endfor %}
+{% for intf in remove_members %}
+interface {{ intf }}
+ no channel-group
+{% endfor %}
+{% endif %}

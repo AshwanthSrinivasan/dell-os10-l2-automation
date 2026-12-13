@@ -1,0 +1,14 @@
+{# Jinja2 template for Dell OS10 MAC address-table configuration #}
+{% if reset_aging %}
+no mac address-table aging-time
+{% endif %}
+{% if aging_time is not none %}
+mac address-table aging-time {{ aging_time }}
+{% endif %}
+{% if static_mac and vlan_id and interface %}
+{% if delete_static %}
+no mac address-table static {{ static_mac }} vlan {{ vlan_id }}
+{% else %}
+mac address-table static {{ static_mac }} vlan {{ vlan_id }} interface {{ interface }}
+{% endif %}
+{% endif %}

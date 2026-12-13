@@ -1,0 +1,7 @@
+{# Jinja2 template for Dell OS10 interface admin state #}
+interface {{ interface }}
+{% if admin_up %}
+ no shutdown
+{% else %}
+ shutdown
+{% endif %}

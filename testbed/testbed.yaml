@@ -1,0 +1,51 @@
+testbed:
+  name: "L2_GNS3_Lab"
+  description: "GNS3 virtual lab for Dell OS10-VE L2 test automation"
+
+devices:
+  dut:
+    hostname: "192.168.223.133"
+    platform: "S5248F-VM"
+    os_version: "10.6.0.10"
+    device_type: "dell_os10"
+    username: "admin"
+    password: "admin"
+    timeout: 30
+    interfaces:
+      data:
+        - "ethernet1/1/1"
+        - "ethernet1/1/2"
+        - "ethernet1/1/3"
+      mgmt: "mgmt1/1/1"
+
+  tr:
+    hostname: "192.168.223.134"
+    platform: "S5248F-VM"
+    os_version: "10.6.0.10"
+    device_type: "dell_os10"
+    username: "admin"
+    password: "admin"
+    timeout: 30
+    interfaces:
+      data:
+        - "ethernet1/1/1"
+        - "ethernet1/1/2"
+        - "ethernet1/1/3"
+      mgmt: "mgmt1/1/1"
+
+links:
+  - name: "data_link_1"
+    dut_intf: "ethernet1/1/1"
+    tr_intf: "ethernet1/1/1"
+  - name: "data_link_2"
+    dut_intf: "ethernet1/1/2"
+    tr_intf: "ethernet1/1/2"
+  - name: "data_link_3"
+    dut_intf: "ethernet1/1/3"
+    tr_intf: "ethernet1/1/3"
+
+defaults:
+  vlan_range_start: 100
+  vlan_range_end: 200
+  stp_mode: "rstp"
+  lacp_channel_id: 1
